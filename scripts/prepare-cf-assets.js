@@ -104,6 +104,36 @@ console.log('  Patching generated files for Cloudflare compatibility...');
 neuterUnsupportedNodeModules(path.join(assetsDir, 'server-functions'));
 neuterUnsupportedNodeModules(path.join(assetsDir, 'middleware'));
 
+const instrumentationExtensions = ['ts', 'tsx', 'js', 'mjs'];
+const instrumentationRoots = [projectRoot, path.join(projectRoot, 'src')];
+const hasInstrumentationHook = instrumentationRoots.some((root) =>
+  instrumentationExtensions.some((extension) =>
+    fs.existsSync(path.join(root, `instrumentation.${extension}`))
+  )
+);
+
+if (hasInstrumentationHook) {
+  throw new Error('Custom Next.js instrumentation hooks are not supported by the Cloudflare worker bundle.');
+}
+
+const serverHandler = path.join(assetsDir, 'server-functions', 'default', 'handler.mjs');
+if (!fs.existsSync(serverHandler)) {
+  throw new Error('Cloudflare server handler is missing.');
+}
+
+let content = fs.readFileSync(serverHandler, 'utf8');
+const loader = 'await require(_nodepath.default.join(';
+const start = content.indexOf(loader);
+const marker = content.indexOf('INSTRUMENTATION_HOOK_FILENAME', start);
+const end = content.indexOf('))', marker) + 2;
+
+if (start < 0 || marker < 0 || end < 2 || content.indexOf(loader, end) !== -1) {
+  throw new Error('Unable to safely patch the Next.js instrumentation loader for Cloudflare.');
+}
+
+content = `${content.slice(0, start)}await Promise.resolve({})${content.slice(end)}`;
+fs.writeFileSync(serverHandler, content);
+
 // 4. Main worker - Solo copiar
 let workerSrc = path.join(sourceDir, 'worker.js');
 if (!fs.existsSync(workerSrc)) workerSrc = path.join(sourceDir, 'cloudflare', '_worker.js');
