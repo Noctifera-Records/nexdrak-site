@@ -1,0 +1,36 @@
+# NexDrak
+
+> Official website of NexDrak, an electronic music artist blending dubstep, darkwave, and cinematic soundscapes. Find music releases, artist information, events, merchandise, press resources, and contact details.
+
+Base URL: https://nexdrak.com/
+
+The public website is primarily in English. Release and event listings may change over time. Use the sitemap to discover current public song pages.
+
+## Website
+
+- [Home](https://nexdrak.com/): Official artist website and latest releases.
+- [About NexDrak](https://nexdrak.com/about): Artist biography and musical background.
+- [Music](https://nexdrak.com/music): Public discography and streaming links.
+- [Events](https://nexdrak.com/events): Publicly announced events and performances.
+- [Merch](https://nexdrak.com/merch): Official merchandise.
+- [Press Kit](https://nexdrak.com/press-kit): Press information and artist resources.
+- [Contact](https://nexdrak.com/contact): Booking, management, press, and general inquiries.
+
+## Policies
+
+- [Privacy Policy](https://nexdrak.com/privacy): Privacy practices and cookie information.
+- [Terms of Service](https://nexdrak.com/tos): Website terms.
+
+## Discovery
+
+- [XML Sitemap](https://nexdrak.com/sitemap.xml): Current public pages, including published song pages.
+- [Robots.txt](https://nexdrak.com/robots.txt): Crawler access guidance.
+
+## Official Profiles
+
+- [Spotify](https://open.spotify.com/artist/1DRRpAYf6HmdFkLLPXeMEx)
+- [Instagram](https://www.instagram.com/nexdrak)
+- [X](https://x.com/nexdrak)
+- [YouTube](https://www.youtube.com/@nexdrak)
+- [Facebook](https://www.facebook.com/TheNexDrak)
+- [TikTok](https://www.tiktok.com/@nexdrakofficial)

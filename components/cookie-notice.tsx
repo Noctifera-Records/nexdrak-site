@@ -37,17 +37,17 @@ export default function CookieNotice() {
       className="fixed inset-x-4 bottom-4 z-[200] mx-auto flex max-w-3xl items-start gap-3 rounded-lg border border-border bg-background/95 p-4 text-foreground shadow-lg backdrop-blur-md"
     >
       <p className="flex-1 text-xs leading-relaxed sm:text-sm">
-        Este sitio usa cookies necesarias para mantener tu sesión y recordar tus preferencias. Al continuar navegando, aceptas nuestros{" "}
-        <Link href="/tos" className="underline underline-offset-2 hover:text-primary">Términos</Link>
-        {" "}y el uso de cookies descrito en{" "}
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacidad</Link>
-        {" "}y{" "}
-        <Link href="/privacy#cookies" className="underline underline-offset-2 hover:text-primary">Cookies</Link>.
+        This site uses necessary cookies to maintain your session and remember your preferences. By continuing to browse, you agree to our{" "}
+        <Link href="/tos" className="underline underline-offset-2 hover:text-primary">Terms of Service</Link>
+        {" "}and the use of cookies described in our{" "}
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacy Policy</Link>
+        {" "}and{" "}
+        <Link href="/privacy#cookies" className="underline underline-offset-2 hover:text-primary">Cookie Policy</Link>.
       </p>
       <button
         type="button"
         onClick={dismissNotice}
-        aria-label="Cerrar aviso de cookies"
+        aria-label="Dismiss cookie notice"
         className="shrink-0 rounded p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <X className="h-4 w-4" aria-hidden="true" />
