@@ -48,11 +48,13 @@ const UpcomingEvents = dynamicImport(() => import("@/components/upcoming-events"
 });
 
 export default async function Home() {
-  const settings = await getSiteSettings();
-  const { songs = [] } = await getPublicSongs();
-  
+  const [settings, songData] = await Promise.all([
+    getSiteSettings(),
+    getPublicSongs(),
+  ]);
+
   // Show only latest 3 songs
-  const featuredSongs = songs.slice(0, 3);
+  const featuredSongs = songData.songs.slice(0, 3);
 
   return (
     <div className="flex flex-col min-h-screen">

@@ -3,12 +3,8 @@
 import { createServiceRoleClient } from "@/lib/supabase/service";
 
 export async function getPublicEvents() {
-  let supabase;
-  try {
-    supabase = createServiceRoleClient();
-  } catch {
-    return [];
-  }
+  const supabase = createServiceRoleClient();
+  if (!supabase) return [];
   const today = new Date().toISOString().split("T")[0];
 
   const { data, error } = await supabase

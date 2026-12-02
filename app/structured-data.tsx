@@ -1,3 +1,5 @@
+import { toJsonLd } from "@/lib/json-ld";
+
 export default function StructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
@@ -66,7 +68,7 @@ export default function StructuredData() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
     />
   );
 }

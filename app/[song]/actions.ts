@@ -2,13 +2,14 @@
 
 import { createServiceRoleClient } from "@/lib/supabase/service";
 
+const escapeLikePattern = (value: string) => value.replace(/[\\%_]/g, (c) => `\\${c}`);
+
 export async function getSongBySlug(slug: string) {
-  let supabase;
-  try {
-    supabase = createServiceRoleClient();
-  } catch {
+  if (typeof slug !== "string" || slug.length === 0 || slug.length > 200) {
     return null;
   }
+  const supabase = createServiceRoleClient();
+  if (!supabase) return null;
   const slugParam = slug.toLowerCase();
   
   // 1. Try to find by slug
@@ -24,7 +25,7 @@ export async function getSongBySlug(slug: string) {
 
   // 2. If not found, try by title
   if (!songData) {
-    const searchTerm = slug
+    const searchTerm = escapeLikePattern(slug)
       .replace(/([a-z])([A-Z])/g, '$1 $2')
       .replace(/-/g, ' ')
       .toLowerCase()

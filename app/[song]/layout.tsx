@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { toJsonLd } from '@/lib/json-ld';
 
 export default async function SongLayout({
   children,
@@ -13,6 +14,9 @@ export default async function SongLayout({
   }
   const { createServiceRoleClient } = await import('@/lib/supabase/service');
   const supabase = createServiceRoleClient();
+  if (!supabase) {
+    return <>{children}</>;
+  }
   const slugParam = resolvedParams.song.toLowerCase();
 
   let song: any = null;
@@ -119,7 +123,7 @@ export default async function SongLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd),
+            __html: toJsonLd(jsonLd),
           }}
         />
       ) : null}
@@ -132,9 +136,18 @@ export async function generateMetadata(
   { params }: { params: Promise<{ song: string }> }
 ): Promise<Metadata> {
   const { createServiceRoleClient } = await import('@/lib/supabase/service');
-  const supabase = createServiceRoleClient();
   const resolvedParams = await params;
   const slugParam = resolvedParams.song.toLowerCase();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nexdrak.com';
+  const canonical = `${siteUrl}/${slugParam}`;
+  const supabase = createServiceRoleClient();
+  if (!supabase) {
+    return {
+      title: 'Music',
+      description: 'Discover NexDrak music releases.',
+      alternates: { canonical },
+    };
+  }
 
   let song: any = null;
   try {
@@ -145,9 +158,6 @@ export async function generateMetadata(
       .single();
     song = data;
   } catch {}
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nexdrak.com';
-  const canonical = `${siteUrl}/${slugParam}`;
 
   const title = song?.title ? `${song.title} ` : 'Music';
   const description = song?.artist

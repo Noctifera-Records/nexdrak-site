@@ -28,6 +28,10 @@ export async function getDownloads() {
 }
 
 export async function incrementDownloadCount(id: number) {
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return { success: false };
+  }
+
   const { db } = await getRequestContextDb();
   
   try {

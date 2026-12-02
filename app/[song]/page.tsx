@@ -1,6 +1,7 @@
 import { getSongBySlug } from "./actions";
 import ClientSongPage from "./ClientSongPage";
 import { notFound } from "next/navigation";
+import { toJsonLd } from "@/lib/json-ld";
 
 interface SongPageProps {
   params: Promise<{
@@ -121,7 +122,7 @@ export default async function SongPage({ params }: SongPageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
       />
       <ClientSongPage 
         song={song} 

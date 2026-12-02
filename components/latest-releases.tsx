@@ -27,6 +27,7 @@ interface LatestReleasesProps {
 export default function LatestReleases({ initialSongs = [] }: LatestReleasesProps) {
   const [songs, setSongs] = useState<Song[]>(initialSongs)
   const [loading, setLoading] = useState(initialSongs.length === 0)
+  const [failedCoverIds, setFailedCoverIds] = useState<number[]>([])
   const supabase = createClient()
 
   useEffect(() => {
@@ -54,7 +55,7 @@ export default function LatestReleases({ initialSongs = [] }: LatestReleasesProp
     }
 
     fetchLatestSongs()
-  }, [supabase])
+  }, [supabase, initialSongs.length])
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('es-ES', {
@@ -95,12 +96,17 @@ export default function LatestReleases({ initialSongs = [] }: LatestReleasesProp
       {songs.map((song) => (
         <Card key={song.id} className="bg-card/50 dark:bg-black/50 backdrop-blur-sm border-border dark:border-white/20 overflow-hidden group shadow-sm dark:shadow-none transition-colors">
           <div className="relative aspect-square">
-            {song.cover_image_url ? (
+            {song.cover_image_url && !failedCoverIds.includes(song.id) ? (
               <Image
                 src={song.cover_image_url}
                 alt={song.title}
                 fill
                 className="object-cover transition-transform group-hover:scale-105"
+                onError={() => {
+                  setFailedCoverIds((failedIds) =>
+                    failedIds.includes(song.id) ? failedIds : [...failedIds, song.id]
+                  )
+                }}
               />
             ) : (
               <div className="w-full h-full bg-muted dark:bg-gray-800 flex items-center justify-center">

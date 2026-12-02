@@ -1,16 +1,16 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { corsHeaders, errorResponse, isAuthorized, unauthorized } from '../_shared/admin-guard.ts'
 
 serve(async (req) => {
   const { method } = req
   
-  const corsHeaders = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  }
-
   if (method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
+  }
+
+  if (!isAuthorized(req)) {
+    return unauthorized()
   }
 
   try {
@@ -51,9 +51,6 @@ serve(async (req) => {
     return new Response('Method not allowed', { status: 405, headers: corsHeaders })
     
   } catch (error) {
-    return new Response(
-      JSON.stringify({ error: error.message }),
-      { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    )
+    return errorResponse(error)
   }
 })

@@ -52,7 +52,7 @@ export default function UpcomingEvents({ limit, initialEvents = [] }: UpcomingEv
     };
 
     fetchEvents();
-  }, [supabase, limit]);
+  }, [supabase, initialEvents.length, limit]);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("es-ES", {

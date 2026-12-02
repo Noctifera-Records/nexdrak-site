@@ -42,8 +42,8 @@ async function sendResendEmail({ to, subject, html }: { to: string, subject: str
 }
 
 export const getAuth = (db: any) => {
-  let baseURL = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_BETTER_AUTH_URL;
-  if (!baseURL || (baseURL.includes("localhost") && process.env.NODE_ENV === "production")) {
+    let baseURL = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_BETTER_AUTH_URL;
+  if (!baseURL || baseURL.includes("localhost")) {
     baseURL = "https://nexdrak.com";
   }
   baseURL = baseURL.split(" ")[0].replace(/\/$/, "");
@@ -54,7 +54,11 @@ export const getAuth = (db: any) => {
       schema: authSchema,
     }),
     baseURL,
-    secret: process.env.BETTER_AUTH_SECRET || "development-secret-key-placeholder",
+    // Never fall back to a public placeholder in production: Better Auth refuses
+    // to start without a real secret there (same behavior as admin-nexdrak-site).
+    secret:
+      process.env.BETTER_AUTH_SECRET ||
+      (process.env.NODE_ENV === "production" ? undefined : "development-secret-key-placeholder"),
     trustedOrigins,
     /**
      * The `admin` plugin is required to expose `user.role` in the session.

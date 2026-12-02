@@ -2,6 +2,7 @@
 
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 export default function GlobalBackground() {
   const { settings } = useSiteSettings();
@@ -24,15 +25,16 @@ export default function GlobalBackground() {
 
   return (
     <>
-      {/* Background Image - Only visible in dark mode or with reduced opacity in light mode */}
-      <div 
-        className="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat bg-fixed transition-all duration-1000 blur-sm opacity-20 dark:opacity-100"
-        style={{
-          backgroundImage: `url(${settings.hero_background_image})`,
-        }}
-        aria-hidden="true"
-      />
-      {/* Overlay with darkening for dark mode, lightening for light mode */}
+      <div className="fixed inset-0 -z-20 overflow-hidden" aria-hidden="true">
+        <Image
+          src={settings.hero_background_image}
+          alt=""
+          fill
+          sizes="100vw"
+          fetchPriority="low"
+          className="object-cover object-center blur-sm opacity-20 transition-all duration-1000 dark:opacity-100"
+        />
+      </div>
       <div 
         className="fixed inset-0 -z-10 bg-white/80 dark:bg-black/70 transition-all duration-500"
         aria-hidden="true"

@@ -105,6 +105,15 @@ const getPlatformInfo = (platform: string) => {
 export default function ClientSongPage({ song, streamingLinks, isAlbumView, albumSongs }: ClientSongPageProps) {
   const [dominantColor, setDominantColor] = useState<string>('#ff0080');
 
+  useEffect(() => {
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css";
+    document.head.appendChild(stylesheet);
+
+    return () => stylesheet.remove();
+  }, []);
+
   const getContrastColor = (hex: string) => {
     try {
       const clean = hex.replace('#', '').slice(0, 6);

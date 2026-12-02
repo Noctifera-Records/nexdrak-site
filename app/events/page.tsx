@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getPublicEvents } from './actions';
+import { toJsonLd } from '@/lib/json-ld';
 
 interface Event {
   id: number;
@@ -77,7 +78,7 @@ export default function EventsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(events.map(event => ({
+          __html: toJsonLd(events.map(event => ({
             "@context": "https://schema.org",
             "@type": "MusicEvent",
             "name": event.title,

@@ -1,5 +1,6 @@
 import { getPublicSongs } from "./actions";
 import MusicClient from "./music-client";
+import { toJsonLd } from "@/lib/json-ld";
 
 export default async function MusicPage() {
   const { songs, streamingLinks } = await getPublicSongs();
@@ -9,7 +10,7 @@ export default async function MusicPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: toJsonLd({
             "@context": "https://schema.org",
             "@type": "MusicGroup",
             name: "NexDrak",

@@ -1,4 +1,5 @@
 import { createServiceRoleClient } from "@/lib/supabase/service";
+import { optimizeGiphyGifUrl } from "@/lib/image-config";
 
 export interface SiteSettings {
   hero_album_link: string;
@@ -41,10 +42,15 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
     const settingsMap: Partial<SiteSettings> = {};
     data.forEach((item: { key: string; value: string }) => {
-      if (item.key in defaultSettings) {
-        (settingsMap as any)[item.key] = item.value || (defaultSettings as any)[item.key];
+      if (Object.prototype.hasOwnProperty.call(defaultSettings, item.key)) {
+        const key = item.key as keyof SiteSettings;
+        settingsMap[key] = item.value || defaultSettings[key];
       }
     });
+
+    if (settingsMap.hero_background_image) {
+      settingsMap.hero_background_image = optimizeGiphyGifUrl(settingsMap.hero_background_image);
+    }
 
     return { ...defaultSettings, ...settingsMap };
   } catch (error) {

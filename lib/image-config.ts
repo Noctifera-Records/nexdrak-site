@@ -13,6 +13,11 @@ export const imageConfig = {
   }
 };
 
+export function optimizeGiphyGifUrl(imageUrl: string) {
+  const match = /^(https:\/\/media\d*\.giphy\.com\/.+\/giphy)\.gif([?#].*)?$/i.exec(imageUrl);
+  return match ? `${match[1]}.webp${match[2] || ""}` : imageUrl;
+}
+
 // List of images.
 export const requiredImages = [
   "/img/logo.png",

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { ShoppingCart, ExternalLink, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toJsonLd } from "@/lib/json-ld";
 
 interface MerchItem {
   id: number;
@@ -29,11 +30,7 @@ export default function MerchClient({ initialMerch }: MerchClientProps) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
 
-  useEffect(() => {
-    filterAndSortItems();
-  }, [merchItems, selectedCategory, sortBy]);
-
-  const filterAndSortItems = () => {
+  const filterAndSortItems = useCallback(() => {
     let filtered = [...merchItems];
 
     // Filter by category
@@ -58,7 +55,11 @@ export default function MerchClient({ initialMerch }: MerchClientProps) {
     }
 
     setFilteredItems(filtered);
-  };
+  }, [merchItems, selectedCategory, sortBy]);
+
+  useEffect(() => {
+    filterAndSortItems();
+  }, [filterAndSortItems]);
 
   const getUniqueCategories = () => {
     const categories = [...new Set(merchItems.map(item => item.category))];
@@ -70,7 +71,7 @@ export default function MerchClient({ initialMerch }: MerchClientProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: toJsonLd({
             "@context": "https://schema.org",
             "@type": "ItemList",
             itemListElement: (filteredItems.length > 0 ? filteredItems : merchItems).map((item, i) => ({

@@ -3,12 +3,8 @@
 import { createServiceRoleClient } from "@/lib/supabase/service";
 
 export async function getPublicMerch() {
-  let supabase;
-  try {
-    supabase = createServiceRoleClient();
-  } catch {
-    return [];
-  }
+  const supabase = createServiceRoleClient();
+  if (!supabase) return [];
 
   const { data, error } = await supabase
     .from("merch")

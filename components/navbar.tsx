@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Settings, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
@@ -87,7 +88,13 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
             <Link href="/" className="flex-shrink-0 flex items-center z-20">
               {settings?.navbar_logo ? (
-                <img src={settings.navbar_logo} alt="Logo" className="h-10 w-auto object-contain" />
+                <Image
+                  src={settings.navbar_logo}
+                  alt="Logo"
+                  width={40}
+                  height={40}
+                  className="h-10 w-auto object-contain"
+                />
               ) : (
                 <span className="text-2xl font-bold tracking-tighter">NEXDRAK</span>
               )}

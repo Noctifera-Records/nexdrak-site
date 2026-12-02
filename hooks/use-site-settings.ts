@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { optimizeGiphyGifUrl } from "@/lib/image-config";
 
 interface SiteSettings {
   hero_album_link: string;
@@ -59,13 +60,14 @@ export function useSiteSettings() {
         if (data && isMounted) {
           const settingsMap: Partial<SiteSettings> = {};
           data.forEach((item) => {
-            if (item.key in defaultSettings) {
-              (settingsMap as any)[item.key] =
-                item.value || (defaultSettings as any)[item.key];
+            if (Object.prototype.hasOwnProperty.call(defaultSettings, item.key)) {
+              const key = item.key as keyof SiteSettings;
+              settingsMap[key] = item.value || defaultSettings[key];
             }
           });
 
           const finalSettings = { ...defaultSettings, ...settingsMap };
+          finalSettings.hero_background_image = optimizeGiphyGifUrl(finalSettings.hero_background_image);
           cachedSettings = finalSettings;
           setSettings(finalSettings);
         }
