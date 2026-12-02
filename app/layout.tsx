@@ -12,6 +12,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { Toaster as SonnerToaster } from "@/components/ui/sonner"
 import FooterBar from "@/components/footer-bar"
 import GlobalBackground from "@/components/global-background"
+import CookieNotice from "@/components/cookie-notice"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -73,6 +74,7 @@ export default function RootLayout({
                   {children}
                 </main>
                 <FooterBar />
+                <CookieNotice />
                 <Toaster />
                 <SonnerToaster />
               </NotificationProvider>

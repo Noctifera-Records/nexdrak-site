@@ -28,6 +28,7 @@ export default function LatestReleases({ initialSongs = [] }: LatestReleasesProp
   const [songs, setSongs] = useState<Song[]>(initialSongs)
   const [loading, setLoading] = useState(initialSongs.length === 0)
   const [failedCoverIds, setFailedCoverIds] = useState<number[]>([])
+  const visibleSongs = songs.slice(0, 4)
   const supabase = createClient()
 
   useEffect(() => {
@@ -69,7 +70,7 @@ export default function LatestReleases({ initialSongs = [] }: LatestReleasesProp
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[...Array(4)].map((_, i) => (
-          <Card key={i} className="bg-card/50 dark:bg-black/50 backdrop-blur-sm border-border dark:border-white/20 overflow-hidden shadow-sm dark:shadow-none">
+          <Card key={i} className={`${i === 3 ? "hidden lg:block" : ""} bg-card/50 dark:bg-black/50 backdrop-blur-sm border-border dark:border-white/20 overflow-hidden shadow-sm dark:shadow-none`}>
             <div className="aspect-square bg-muted dark:bg-gray-800 animate-pulse" />
             <CardContent className="p-4">
               <div className="h-4 bg-muted dark:bg-gray-700 rounded animate-pulse mb-2" />
@@ -93,8 +94,8 @@ export default function LatestReleases({ initialSongs = [] }: LatestReleasesProp
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {songs.map((song) => (
-        <Card key={song.id} className="bg-card/50 dark:bg-black/50 backdrop-blur-sm border-border dark:border-white/20 overflow-hidden group shadow-sm dark:shadow-none transition-colors">
+      {visibleSongs.map((song, index) => (
+        <Card key={song.id} className={`${index === 3 ? "hidden lg:block" : ""} bg-card/50 dark:bg-black/50 backdrop-blur-sm border-border dark:border-white/20 overflow-hidden group shadow-sm dark:shadow-none transition-colors`}>
           <div className="relative aspect-square">
             {song.cover_image_url && !failedCoverIds.includes(song.id) ? (
               <Image

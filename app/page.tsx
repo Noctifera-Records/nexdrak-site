@@ -53,8 +53,7 @@ export default async function Home() {
     getPublicSongs(),
   ]);
 
-  // Show only latest 3 songs
-  const featuredSongs = songData.songs.slice(0, 3);
+  const featuredSongs = songData.songs.slice(0, 4);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -131,7 +130,7 @@ export default async function Home() {
           <div className="flex flex-col items-center gap-12">
             <div className="w-full max-w-4xl mx-auto">
               <h3 className="text-sm font-bold tracking-[10.3em] uppercase text-foreground/40 dark:text-white/20 mb-8">Follow the journey</h3>
-              <SocialLinks />
+              <SocialLinks iconOnly />
             </div>
 
             <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase text-foreground/40 dark:text-white/20">

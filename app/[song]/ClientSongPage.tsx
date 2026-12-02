@@ -4,6 +4,13 @@ import { useState, useEffect, Suspense, lazy, useMemo } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import SiApplemusic from "@icons-pack/react-simple-icons/icons/SiApplemusic";
+import SiBandcamp from "@icons-pack/react-simple-icons/icons/SiBandcamp";
+import SiDeezer from "@icons-pack/react-simple-icons/icons/SiDeezer";
+import SiSoundcloud from "@icons-pack/react-simple-icons/icons/SiSoundcloud";
+import SiSpotify from "@icons-pack/react-simple-icons/icons/SiSpotify";
+import SiTidal from "@icons-pack/react-simple-icons/icons/SiTidal";
+import SiYoutube from "@icons-pack/react-simple-icons/icons/SiYoutube";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { 
@@ -50,47 +57,14 @@ interface ClientSongPageProps {
   albumSongs: Song[];
 }
 
-const BrandIcon = ({ name, ...props }: { name: string } & React.HTMLAttributes<HTMLElement>) => {
-  const map: Record<string, string> = {
-    spotify: "fa-brands fa-spotify",
-    youtube: "fa-brands fa-youtube",
-    soundcloud: "fa-brands fa-soundcloud",
-    deezer: "fa-brands fa-deezer",
-    bandcamp: "fa-brands fa-bandcamp",
-    apple_music: "fa-brands fa-apple",
-  };
-  if (name === "tidal") {
-    return (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        width="16"
-        height="16"
-        className={props.className || ''}
-        style={props.style}
-        aria-hidden="true"
-      >
-        <g fill="currentColor">
-          <path d="M6 8 L8 6 L10 8 L8 10 Z" />
-          <path d="M12 8 L14 6 L16 8 L14 10 Z" />
-          <path d="M9 11 L11 9 L13 11 L11 13 Z" />
-          <path d="M15 11 L17 9 L19 11 L17 13 Z" />
-        </g>
-      </svg>
-    );
-  }
-  const cls = map[name] || "fa-solid fa-link";
-  return <i className={`${cls} text-[16px] ${props.className || ''}`} aria-hidden="true" style={props.style} />;
-};
-
 const PLATFORMS_CONFIG = {
-  spotify: { name: 'Spotify', color: '#1ed35e', icon: (props?: any) => <BrandIcon name="spotify" /> },
-  youtube: { name: 'YouTube Music', color: '#ff0000', icon: (props?: any) => <BrandIcon name="youtube" /> },
-  apple_music: { name: 'Apple Music', color: '#fd118f', icon: (props?: any) => <BrandIcon name="apple_music" /> },
-  soundcloud: { name: 'SoundCloud', color: '#ff5500', icon: (props?: any) => <BrandIcon name="soundcloud" /> },
-  bandcamp: { name: 'Bandcamp', color: '#629aa0', icon: (props?: any) => <BrandIcon name="bandcamp" /> },
-  deezer: { name: 'Deezer', color: '#f6ff00', icon: (props?: any) => <BrandIcon name="deezer" /> },
-  tidal: { name: 'Tidal', color: '#f2f2f2', icon: (props?: any) => <BrandIcon name="tidal" /> },
+  spotify: { name: 'Spotify', color: '#1ed35e', icon: SiSpotify },
+  youtube: { name: 'YouTube Music', color: '#ff0000', icon: SiYoutube },
+  apple_music: { name: 'Apple Music', color: '#fd118f', icon: SiApplemusic },
+  soundcloud: { name: 'SoundCloud', color: '#ff5500', icon: SiSoundcloud },
+  bandcamp: { name: 'Bandcamp', color: '#629aa0', icon: SiBandcamp },
+  deezer: { name: 'Deezer', color: '#f6ff00', icon: SiDeezer },
+  tidal: { name: 'Tidal', color: '#f2f2f2', icon: SiTidal },
   amazon_music: { name: 'Amazon Music', color: '#00b7ff', icon: Music }
 };
 
@@ -104,15 +78,6 @@ const getPlatformInfo = (platform: string) => {
 
 export default function ClientSongPage({ song, streamingLinks, isAlbumView, albumSongs }: ClientSongPageProps) {
   const [dominantColor, setDominantColor] = useState<string>('#ff0080');
-
-  useEffect(() => {
-    const stylesheet = document.createElement("link");
-    stylesheet.rel = "stylesheet";
-    stylesheet.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css";
-    document.head.appendChild(stylesheet);
-
-    return () => stylesheet.remove();
-  }, []);
 
   const getContrastColor = (hex: string) => {
     try {
@@ -456,7 +421,7 @@ export default function ClientSongPage({ song, streamingLinks, isAlbumView, albu
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <BrandIcon name="youtube" className="w-4 h-4 mr-2 text-red-500" />
+                    <SiYoutube className="w-4 h-4 mr-2 text-red-500" aria-hidden="true" />
                     Watch on YouTube
                   </a>
                 </Button>

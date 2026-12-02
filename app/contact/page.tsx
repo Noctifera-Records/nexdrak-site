@@ -123,7 +123,7 @@ export default function ContactPage() {
             NexDrak music is available for film, games, and commercial projects. Get in touch with our licensing department.
           </p>
           <Button asChild size="lg" className="rounded-full px-8">
-            <a href="mailto:licensing@nexdrak.com">Contact Licensing</a>
+            <a href="mailto:info@nexdrak.com">Contact Licensing</a>
           </Button>
         </div>
       </div>

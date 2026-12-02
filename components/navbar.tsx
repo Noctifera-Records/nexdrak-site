@@ -3,6 +3,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import SiInstagram from "@icons-pack/react-simple-icons/icons/SiInstagram";
+import SiSpotify from "@icons-pack/react-simple-icons/icons/SiSpotify";
+import SiX from "@icons-pack/react-simple-icons/icons/SiX";
 import { Menu, X, Settings, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
@@ -99,6 +102,39 @@ export default function Navbar() {
                 <span className="text-2xl font-bold tracking-tighter">NEXDRAK</span>
               )}
             </Link>
+            <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border" />
+            <nav aria-label="Social media links" className="flex items-center gap-3">
+              <a
+                href="https://open.spotify.com/artist/1DRRpAYf6HmdFkLLPXeMEx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Spotify"
+                title="Spotify"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <SiSpotify className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.instagram.com/nexdrak"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <SiInstagram className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://x.com/nexdrak"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                title="X"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <SiX className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </nav>
           </div>
 
           <div className="hidden lg:flex items-center justify-end gap-8">

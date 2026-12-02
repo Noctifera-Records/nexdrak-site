@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Instagram, Twitter, Youtube, AirplayIcon as Spotify, Facebook } from "lucide-react"
+import SiFacebook from "@icons-pack/react-simple-icons/icons/SiFacebook"
+import SiInstagram from "@icons-pack/react-simple-icons/icons/SiInstagram"
+import SiSpotify from "@icons-pack/react-simple-icons/icons/SiSpotify"
+import SiX from "@icons-pack/react-simple-icons/icons/SiX"
+import SiYoutube from "@icons-pack/react-simple-icons/icons/SiYoutube"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
@@ -181,23 +185,23 @@ export default function AboutPage() {
         <h2 className="text-2xl font-bold mb-6 text-foreground dark:text-white">CONNECT WITH NEXDRAK</h2>
         <div className="flex justify-center gap-4 flex-wrap">
           <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors">
-            <Instagram className="h-5 w-5 mr-2" />
+            <SiInstagram className="h-5 w-5 mr-2" />
             Instagram
           </Button>
           <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors">
-            <Twitter className="h-5 w-5 mr-2" />
-            Twitter
+            <SiX className="h-5 w-5 mr-2" />
+            X
           </Button>
           <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors">
-            <Youtube className="h-5 w-5 mr-2" />
+            <SiYoutube className="h-5 w-5 mr-2" />
             YouTube
           </Button>
           <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors">
-            <Spotify className="h-5 w-5 mr-2" />
+            <SiSpotify className="h-5 w-5 mr-2" />
             Spotify
           </Button>
           <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors">
-            <Facebook className="h-5 w-5 mr-2" />
+            <SiFacebook className="h-5 w-5 mr-2" />
             Facebook
           </Button>
         </div>
@@ -212,7 +216,7 @@ export default function AboutPage() {
           </div>
           <div>
             <h3 className="font-bold mb-2 text-foreground dark:text-white">Press</h3>
-            <p className="text-muted-foreground dark:text-gray-300">press@nexdrak.com</p>
+            <p className="text-muted-foreground dark:text-gray-300">info@nexdrak.com</p>
           </div>
           <div>
             <h3 className="font-bold mb-2 text-foreground dark:text-white">General Inquiries</h3>

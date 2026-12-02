@@ -1,63 +1,45 @@
-import { Instagram, Twitter, Youtube, Music, Facebook, TvMinimal, X } from "lucide-react"
+import SiFacebook from "@icons-pack/react-simple-icons/icons/SiFacebook"
+import SiInstagram from "@icons-pack/react-simple-icons/icons/SiInstagram"
+import SiSpotify from "@icons-pack/react-simple-icons/icons/SiSpotify"
+import SiTiktok from "@icons-pack/react-simple-icons/icons/SiTiktok"
+import SiX from "@icons-pack/react-simple-icons/icons/SiX"
+import SiYoutube from "@icons-pack/react-simple-icons/icons/SiYoutube"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
-export default function SocialLinks() {
+const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/nexdrak", Icon: SiInstagram },
+  { label: "X", href: "https://x.com/nexdrak", Icon: SiX },
+  { label: "YouTube", href: "https://www.youtube.com/@nexdrak", Icon: SiYoutube },
+  { label: "Spotify", href: "https://open.spotify.com/artist/1DRRpAYf6HmdFkLLPXeMEx", Icon: SiSpotify },
+  { label: "Facebook", href: "https://www.facebook.com/TheNexDrak", Icon: SiFacebook },
+  { label: "TikTok", href: "https://www.tiktok.com/@nexdrakofficial", Icon: SiTiktok },
+]
+
+export default function SocialLinks({ iconOnly = false }: { iconOnly?: boolean }) {
   return (
     <div className="flex justify-center gap-4 flex-wrap">
-      <Link href="https://www.instagram.com/nexdrak" target="_blank" rel="noopener noreferrer">
-        <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors" asChild>
-          <span>
-            <Instagram className="h-5 w-5 mr-2" />
-            Instagram
-          </span>
-        </Button>
-      </Link>
-
-      <Link href="https://x.com/nexdrak" target="_blank" rel="noopener noreferrer">
-        <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors" asChild>
-          <span>
-            <Twitter className="h-5 w-5 mr-2" />
-            Twitter
-          </span>
-        </Button>
-      </Link>
-
-      <Link href="https://www.youtube.com/@nexdrak" target="_blank" rel="noopener noreferrer">
-        <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors" asChild>
-          <span>
-            <Youtube className="h-5 w-5 mr-2" />
-            YouTube
-          </span>
-        </Button>
-      </Link>
-
-      <Link href="https://open.spotify.com/artist/1DRRpAYf6HmdFkLLPXeMEx" target="_blank" rel="noopener noreferrer">
-        <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors" asChild>
-          <span>
-            <Music className="h-5 w-5 mr-2" />
-            Spotify
-          </span>
-        </Button>
-      </Link>
-
-      <Link href="https://www.facebook.com/TheNexDrak" target="_blank" rel="noopener noreferrer">
-        <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors" asChild>
-          <span>
-            <Facebook className="h-5 w-5 mr-2" />
-            Facebook
-          </span>
-        </Button>
-      </Link>
-
-      <Link href="https://www.tiktok.com/@nexdrakofficial" target="_blank" rel="noopener noreferrer">
-        <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors" asChild>
-          <span>
-            <TvMinimal className="h-5 w-5 mr-2" />
-            TikTok
-          </span>
-        </Button>
-      </Link>
+      {socialLinks.map(({ label, href, Icon }) => (
+        <Link
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          className={iconOnly ? "flex h-12 w-12 items-center justify-center text-foreground/70 transition-colors hover:text-primary" : undefined}
+        >
+          {iconOnly ? (
+            <Icon className="h-6 w-6" aria-hidden="true" />
+          ) : (
+            <Button variant="outline" size="lg" className="border-foreground/50 text-foreground hover:bg-foreground/10 dark:border-white/50 dark:text-white dark:hover:bg-white/20 transition-colors" asChild>
+              <span>
+                <Icon className="h-5 w-5 mr-2" aria-hidden="true" />
+                {label}
+              </span>
+            </Button>
+          )}
+        </Link>
+      ))}
     </div>
   )
 }

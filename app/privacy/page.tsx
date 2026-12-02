@@ -21,16 +21,16 @@ export default function PrivacyPolicyPage() {
             and tell you about your privacy rights and how the law protects you.
           </p>
 
-          <h2 className="text-2xl font-bold mt-8 mb-4">2. Cookies and Tracking Technologies</h2>
+          <h2 id="cookies" className="text-2xl font-bold mt-8 mb-4">2. Cookies and Tracking Technologies</h2>
           <p>
-            We use cookies and similar tracking technologies to track the activity on our Service and store certain information.
-            Tracking technologies used are beacons, tags, and scripts to collect and track information and to improve and analyze our Service.
+            We use cookies and browser storage needed to operate the site, maintain signed-in sessions, and remember interface preferences.
           </p>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Session Cookies:</strong> We use Session Cookies to operate our Service, specifically for maintaining your authentication state.</li>
-            <li><strong>Preference Cookies:</strong> We use Preference Cookies to remember your preferences and various settings, such as your preferred theme (light or dark mode).</li>
-            <li><strong>Security Cookies:</strong> We use Security Cookies for security purposes.</li>
+            <li><strong>Authentication cookies:</strong> Better Auth uses session cookies to keep you signed in and protect access to your account.</li>
+            <li><strong>Preference cookies:</strong> Theme and interface preferences, including sidebar state, are stored so they persist between visits.</li>
+            <li><strong>Cookie notice preference:</strong> Dismissing the cookie notice is remembered in browser storage and does not create a separate tracking cookie.</li>
           </ul>
+          <p>The site does not use application-set advertising or cross-site tracking cookies.</p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4">3. Data Collection</h2>
           <p>
